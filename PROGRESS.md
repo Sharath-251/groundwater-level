@@ -29,6 +29,7 @@
 2. **Recharge Structures Integrity:** Geotagged individual coordinates for recharge structures do not exist in open public records (only district aggregates exist under Jal Shakti Abhiyan). Following rule 1, they are reported as missing and not fabricated.
 3. **Canonical Location Naming:** Standardized all Karnataka districts across varying agency spellings (e.g. Belgaum/Belagavi/Belgam, Bangalore/Bengaluru, Mysore/Mysuru).
 4. **Data Isolation:** Added `data/raw/` to `.gitignore` to prevent committing heavy source archives.
+5. **Auto-Commit Workflow:** Commit all verified changes automatically after completing each task or phase.
 
 ---
 
