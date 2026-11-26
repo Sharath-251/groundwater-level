@@ -30,6 +30,8 @@
 3. **Canonical Location Naming:** Standardized all Karnataka districts across varying agency spellings (e.g. Belgaum/Belagavi/Belgam, Bangalore/Bengaluru, Mysore/Mysuru).
 4. **Data Isolation:** Added `data/raw/` to `.gitignore` to prevent committing heavy source archives.
 5. **Auto-Commit Workflow:** Commit all verified changes automatically after completing each task or phase.
+6. **Deep-Dig & Evidence Protocol:** Save real command outputs in `docs/evidence/<phase>-<topic>.md` (Phase 0 saved in [docs/evidence/phase0-data-discovery.md](file:///c:/Users/Lenovo/Desktop/ground%20watere/docs/evidence/phase0-data-discovery.md)). Follow 3 passes per task (implement, independent verify, try to break) and ask before adding dependencies, deleting files, or changing data assumptions.
+7. **Statistical & Terminology Guardrails:** Association is not causation; remove seasonal cycle before correlating; show `n` next to every statistic; show `"insufficient data"` instead of weak numbers; never use official CGWB category words (`safe`, `critical`, `over-exploited`).
 
 ---
 
