@@ -29,3 +29,4 @@
 1. **Browser / Lighthouse Checks:** Chrome DevTools remote debugging & Lighthouse CLI were not run locally; run Lighthouse (mobile) on `/`, `/districts/bagalkote`, and `/dashboard` after deploying to Vercel.
 2. **Vercel Domain & Search Console:** Connect custom domain in Vercel, set `VITE_SITE_URL` in Vercel Environment Variables, and submit `sitemap.xml` in Google Search Console.
 3. **Unused Legacy File:** `src/data/groundwaterData.ts` is no longer imported anywhere (tree-shaken out of the build) and kept intact per Rule 7 until you approve deleting it.
+4. **Granular Git Workflow:** Commit and push (`git push origin main`) every small, atomic change immediately as it is completed.
