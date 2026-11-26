@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router-dom';
-import { Droplet, BarChart3, MapPin, BookOpen, Info } from 'lucide-react';
+import { Droplet, BarChart3, MapPin, BookOpen, Info, ListTree } from 'lucide-react';
 
 export function Navbar() {
   const navItems = [
     { name: 'Overview', path: '/', icon: Droplet },
+    { name: 'Districts', path: '/districts', icon: ListTree },
     { name: 'Dashboard', path: '/dashboard', icon: BarChart3 },
     { name: 'Map', path: '/map', icon: MapPin },
     { name: 'Data & Methods', path: '/data-and-methods', icon: BookOpen },
@@ -15,7 +16,7 @@ export function Navbar() {
       <div className="container header-container">
         <Link to="/" className="brand-logo" aria-label="Groundwater Trend Dashboard Home">
           <span className="brand-icon">
-            <Droplet className="icon-droplet" />
+            <Droplet className="icon-droplet" aria-hidden="true" />
           </span>
           <span className="brand-text">Groundwater Trend Dashboard</span>
         </Link>
@@ -32,7 +33,7 @@ export function Navbar() {
                       isActive ? 'nav-link active' : 'nav-link'
                     }
                   >
-                    <IconComponent className="nav-icon" size={16} />
+                    <IconComponent className="nav-icon" size={16} aria-hidden="true" />
                     <span>{item.name}</span>
                   </NavLink>
                 </li>

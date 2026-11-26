@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Droplet, Compass, FileCheck, ArrowRight } from 'lucide-react';
 
 export function AboutPage() {
@@ -12,6 +13,8 @@ export function AboutPage() {
       />
 
       <div className="container">
+        <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'About' }]} />
+
         <header className="page-header">
           <div className="header-meta">
             <span className="official-badge">Official Hydrological Data</span>

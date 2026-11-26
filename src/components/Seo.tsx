@@ -10,21 +10,37 @@ export interface SeoProps {
 }
 
 export function Seo({ title, description, path, noIndex = false }: SeoProps) {
-  const canonicalUrl = `${SITE_URL.replace(/\/$/, '')}${path}`;
+  const base = SITE_URL.replace(/\/$/, '');
+  const canonicalUrl = `${base}${path}`;
+  const ogImage = `${base}/og-image.svg`;
+  const ogImageAlt = 'Groundwater Trend Dashboard — Karnataka CGWB and IMD observational hydrology';
 
   useEffect(() => {
     document.title = title;
 
-    // Update meta description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', description);
+    const setMeta = (attr: 'name' | 'property', key: string, val: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', val);
+    };
 
-    // Update canonical link
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', canonicalUrl);
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:alt', ogImageAlt);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', ogImage);
+    setMeta('name', 'twitter:image:alt', ogImageAlt);
+
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -33,7 +49,6 @@ export function Seo({ title, description, path, noIndex = false }: SeoProps) {
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    // Update robots meta if noIndex
     let robots = document.querySelector('meta[name="robots"]');
     if (noIndex) {
       if (!robots) {
@@ -45,13 +60,24 @@ export function Seo({ title, description, path, noIndex = false }: SeoProps) {
     } else if (robots) {
       robots.remove();
     }
-  }, [title, description, canonicalUrl, noIndex]);
+  }, [title, description, canonicalUrl, ogImage, noIndex]);
 
   return (
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonicalUrl} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:alt" content={ogImageAlt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={ogImageAlt} />
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
     </Helmet>
   );

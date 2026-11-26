@@ -29,9 +29,9 @@ export function NotFoundPage() {
               <BarChart3 size={18} />
               <span>Go to Dashboard</span>
             </Link>
-            <Link to="/map" className="btn btn-secondary">
+            <Link to="/districts" className="btn btn-secondary">
               <MapPin size={18} />
-              <span>Go to Map</span>
+              <span>Browse Districts</span>
             </Link>
             <Link to="/" className="btn btn-outline">
               <ArrowLeft size={16} />
