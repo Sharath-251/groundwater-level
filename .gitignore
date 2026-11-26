@@ -25,4 +25,8 @@ dist-ssr
 
 # Raw data downloads
 data/raw/
+.venv/
+__pycache__/
+.pytest_cache/
+
 

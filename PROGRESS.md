@@ -15,8 +15,8 @@
 | Phase | Description | Status | Evidence |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Deep Data Forensics & Interview | **COMPLETE (Stopped for User Review)** | [phase0-data-discovery.md](docs/evidence/phase0-data-discovery.md), [phase0-fake-data-audit.md](docs/evidence/phase0-fake-data-audit.md), [phase0-source-tests.md](docs/evidence/phase0-source-tests.md), [phase0-coverage-matrix.csv](docs/evidence/phase0-coverage-matrix.csv), [phase0-cross-checks.md](docs/evidence/phase0-cross-checks.md), [phase0-identity-map.md](docs/evidence/phase0-identity-map.md), [phase0-skeptical-tests.md](docs/evidence/phase0-skeptical-tests.md) |
-| **Phase 1** | Data Pipeline (`prepare_data.py`, Excel/QGIS exports, tests) | *Pending User Go-Ahead* | — |
-| **Phase 2** | Dashboard & District Pages | *Pending Phase 1* | — |
+| **Phase 1** | Data Pipeline (`prepare_data.py`, Excel/QGIS exports, tests) | **COMPLETE** | [phase1-data-pipeline.md](docs/evidence/phase1-data-pipeline.md), [data_quality_report.md](data/processed/data_quality_report.md) |
+| **Phase 2** | Dashboard & District Pages | **IN PROGRESS** | — |
 | **Phase 3** | Identity, Slugs, Page Basics | *Pending Phase 2* | — |
 | **Phase 4** | Prerender, Crawl Files, Sharing | *Pending Phase 3* | — |
 | **Phase 5** | Links, Breadcrumbs, Structured Data | *Pending Phase 4* | — |
